@@ -8,6 +8,48 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261125b">
+<style>
+/* ---------- 關於論緣堂：淺色底，介紹與老師分開 ---------- */
+.trust{background:#fbf8ec;color:var(--ink);border:1px solid rgba(184,149,90,.7);border-radius:18px;padding:36px 28px 30px}
+.trust-people{margin-top:22px;padding-top:8px}
+.trust-title{font-family:var(--serif);font-weight:900;font-size:34px;text-align:center;margin:0 0 26px;letter-spacing:.06em;color:var(--brick);line-height:1.4}
+.trust-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;padding-bottom:24px;border-bottom:1px solid rgba(139,46,36,.28)}
+.trust-stats strong{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(46px,8vw,68px);line-height:1.1;color:var(--brick)}
+.trust-stats span{display:block;margin-top:8px;font-size:16px;color:var(--ochre-deep);letter-spacing:.04em}
+.trust-about{padding:22px 0 0}
+.trust-about p,.trust-teacher p{margin:0 0 12px;color:var(--ink)}
+.trust-teacher{padding:18px 0 6px}
+.trust-teacher + .trust-teacher{border-top:1px solid rgba(139,46,36,.28);margin-top:8px;padding-top:22px}
+.trust-role{margin:0 0 2px;font-size:15px;color:var(--ochre-deep);letter-spacing:.08em;font-weight:700}
+.trust-teacher h3{font-family:var(--serif);font-weight:900;font-size:36px;margin:0 0 6px;color:var(--brick);letter-spacing:.06em}
+.trust-sub{color:var(--ochre-deep) !important;font-size:18px;font-weight:700}
+.trust-svc{margin-top:4px;color:var(--ink) !important;font-size:16px;font-weight:700}
+@media (max-width:520px){
+  .trust{padding:26px 8px 22px;border-radius:16px}
+  .trust-title{font-size:28px}
+  .trust-stats{gap:2px}
+  .trust-stats strong{font-size:42px}
+  .trust-stats span{font-size:13px}
+  .trust-stats>div>span{font-size:12px;letter-spacing:0;white-space:nowrap}
+  .trust-teacher h3{font-size:32px}
+}
+@media (max-width:340px){
+  .trust-stats strong{font-size:32px}
+  .trust-stats>div>span{font-size:11px}
+}
+.trust-stats strong.count{position:relative;display:block;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+/* 蓋過 .trust-stats span 的標籤樣式，讓數字維持原本的大字與磚紅色 */
+.trust-stats strong.count .count-sizer,.trust-stats strong.count .count-value{font-size:inherit;color:inherit;margin-top:0;letter-spacing:inherit;font-family:inherit;font-weight:inherit;line-height:inherit}
+.trust-stats strong.count .count-sizer{visibility:hidden;display:inline-block;white-space:nowrap}
+.trust-stats strong.count .count-value{display:block}
+.count-value{position:absolute;left:0;right:0;top:0;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+html.count-anim .count-value{visibility:hidden}
+html.count-anim .count-value.is-ready{visibility:visible}
+</style>
+<script>
+/* 數字動畫：若使用者沒有要求減少動態，先隱藏數字，避免最終數字閃一下 */
+(function(){try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('count-anim');}}catch(e){}})();
+</script>
 </head>
 <body class="home">
 <!-- ===== 頂部（固定）：logo + LINE 按鈕，通常不用改 ===== -->
@@ -30,9 +72,39 @@
 <div class="divider" aria-hidden="true"><span></span></div>
 
 <main>
-  <section>
+  <section class="about">
     <h2>關於論緣堂</h2>
-    <div class="panel"><p style="margin:0">論緣堂提供一對一的命理諮詢。從你的出生資料和你心裡的問題出發，由老師親自看、親自說明，用聽得懂的話陪你把眼前的事情想清楚。</p></div>
+    <div class="trust">
+      <p class="trust-title">四十年命理經驗，兩代專業傳承。</p>
+      <div class="trust-stats" id="trust-stats">
+        <div><strong class="count" data-target="40" aria-label="40"><span class="count-sizer" aria-hidden="true">40</span><span class="count-value" aria-hidden="true">40</span></strong><span>年命理經驗</span></div>
+        <div><strong class="count" data-target="30000" data-suffix="+" data-comma="1" aria-label="30,000+"><span class="count-sizer" aria-hidden="true">30,000+</span><span class="count-value" aria-hidden="true">30,000+</span></strong><span>服務客戶</span></div>
+        <div><strong class="count" data-target="2" aria-label="2"><span class="count-sizer" aria-hidden="true">2</span><span class="count-value" aria-hidden="true">2</span></strong><span>代專業傳承</span></div>
+      </div>
+      <div class="trust-about">
+        <p>論緣堂以傳統命理為基礎，結合藏傳佛教的因果與因緣觀，提供卜卦、八字命盤、流年運勢、前世今生、風水及姓名學等專業服務。</p>
+        <p>我們相信，命理的價值不只是預知吉凶，更在於了解自身的優勢與盲點、掌握人生發展的時機，面對不同階段的選擇時，能夠更有方向與依據。</p>
+      </div>
+    </div>
+    <div class="trust trust-people">
+      <article class="trust-teacher">
+        <p class="trust-role">創辦人</p>
+        <h3>邢渲老師</h3>
+        <p class="trust-sub">論緣堂創辦人｜《望穿前世今生》作者</p>
+        <p>深耕命理領域四十年，累積服務上萬位客戶，涵蓋不同產業、年齡與人生階段，具有豐富的個案分析及命理實務經驗。</p>
+        <p>擅長透過八字命盤、卜卦及前世今生等不同角度，深入解析個人的先天命格、人生際遇與因緣關係。從感情婚姻、事業財運，到家庭關係與人生重大轉折，依據個案的實際狀況提供分析與建議。</p>
+        <p>不僅著重於運勢的吉凶，更重視如何面對問題、掌握時機，以及找到適合個人的改善方向。</p>
+        <p class="trust-svc">專業服務｜前世今生、卜卦、八字命盤、風水、姓名學、擇日</p>
+      </article>
+      <article class="trust-teacher">
+        <p class="trust-role">二代主理人</p>
+        <h3>芷緹老師</h3>
+        <p class="trust-sub">論緣堂二代主理人｜新世代命理師</p>
+        <p>出身風水命理世家，自幼接觸命理與藏傳佛教文化。曾赴法國、加拿大求學，並擁有海外廣告製作工作經驗。2019年返台後投入論緣堂，承襲家族命理經驗，深入研習命理、姓名學及紫微斗數。</p>
+        <p>擅長以現代人的生活視角，將複雜的命理知識轉化為清晰易懂的分析。無論是感情關係、職涯選擇、財富發展，或是對未來的不確定，都能透過命理協助客人釐清問題、掌握方向，並透過個人命格與姓名的搭配，提供客製化的改名建議。</p>
+        <p class="trust-svc">專業服務｜線上卜卦、流年運勢、姓名學、改名</p>
+      </article>
+    </div>
   </section>
 
   <!-- ===== 服務項目：新增一項就複製一個 <a class="svc"> ===== -->
@@ -64,5 +136,87 @@
 <!-- 浮動 LINE 按鈕（跟著畫面捲動） -->
 <a class="btn-line float-line" href="https://lin.ee/VN6Vd3O" target="_blank" rel="noopener" data-goatcounter-click="ad-line-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/><path fill="#06c755" d="M7 9h1.3v3.4h2v1.1H7zm4 0h1.3v4.5H11zm2.2 0h1.2l1.8 2.6V9h1.3v4.5h-1.2l-1.8-2.6v2.6h-1.3zM19 10.1h-2v.6h2v1.1h-2v.6h2v1.1h-3.3V9H19z"/></svg><span>找老師聊聊</span></a>
 <script data-goatcounter="https://seekonnect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+/* 關於論緣堂：三格一起結束。40 與 30,000+ 往上加，2 在結束前重複 1、2。停在 40、30,000+、2。進入畫面時播放一次。 */
+(function () {
+  var stats = document.getElementById('trust-stats');
+  if (!stats) return;
+  var nodes = Array.prototype.slice.call(stats.querySelectorAll('.count'));
+  var root = document.documentElement;
+  function format(n, el) {
+    var s = String(n);
+    if (el.getAttribute('data-comma') === '1') s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return s + (el.getAttribute('data-suffix') || '');
+  }
+  function paint(el, n) {
+    el.querySelector('.count-value').textContent = format(n, el);
+  }
+  function showFinal() {
+    nodes.forEach(function (el) {
+      paint(el, Number(el.getAttribute('data-target')));
+      el.querySelector('.count-value').classList.add('is-ready');
+    });
+    root.classList.remove('count-anim');
+    stats.setAttribute('data-count-done', '1');
+  }
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduce || !window.requestAnimationFrame) { showFinal(); return; }
+
+  nodes.forEach(function (el) {
+    paint(el, Number(el.getAttribute('data-target')) === 2 ? 1 : 0);
+    el.querySelector('.count-value').classList.add('is-ready');
+  });
+
+  var DURATION = 3000;   // 三格同一時間結束
+  var SPLIT_T = 0.66;
+  var SPLIT_P = 0.55;
+  function curve(t) {
+    if (t < SPLIT_T) {
+      var u = t / SPLIT_T;
+      return SPLIT_P * (1 - Math.pow(1 - u, 1.4));
+    }
+    var v = (t - SPLIT_T) / (1 - SPLIT_T);
+    var rush = 0.3 * v + 0.7 * v * v * v;
+    return SPLIT_P + (1 - SPLIT_P) * rush;
+  }
+  // 30,000+ 前段跳得比較快，但仍在同一時間才停
+  function curveFast(t) {
+    var p = curve(t);
+    return Math.min(1, p + 0.22 * Math.sin(Math.PI * t) * (1 - t));
+  }
+  var started = false;
+  function run() {
+    if (started) return;
+    started = true;
+    var t0 = null;
+    function frame(now) {
+      if (t0 === null) t0 = now;
+      var elapsed = now - t0;
+      if (elapsed >= DURATION) { showFinal(); return; }
+      var t = Math.min(1, elapsed / DURATION);
+      nodes.forEach(function (el) {
+        var target = Number(el.getAttribute('data-target'));
+        if (target === 2) {
+          var flip = Math.floor(elapsed / 110) % 2 === 0 ? 1 : 2;
+          paint(el, flip);
+          return;
+        }
+        var p = curve(t);
+        paint(el, Math.min(target, Math.floor(target * p)));
+      });
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!('IntersectionObserver' in window)) { run(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { run(); io.disconnect(); }
+    });
+  }, { threshold: 0.4 });
+  io.observe(stats);
+})();
+</script>
 </body>
 </html>
